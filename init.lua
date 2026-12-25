@@ -93,6 +93,26 @@ rex.action {
 }
 prefix("k", "clear_pane" )
 
+
+--- action to open powershell in a new tab
+rex.action {
+    name = "new_powershell_tab",
+    title = "New Powershell 7 Tab",
+    run = function(ctx)
+        rex.session.new_window {
+            session_id = ctx.session_id,
+            window_label = "powershell 7", 
+            layout = rex.layout.block {
+                flavor = SHELL,
+                options = {
+                    command = { "pwsh.exe"},
+                },
+            },
+        }
+    end,
+}
+prefix("t", "new_powershell_tab" )
+
 -- TODO once the scripts are shared:
 --   prefix t        -> tmux-popup.sh
 --   prefix shift+g  -> open-github.sh
