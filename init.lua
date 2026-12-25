@@ -62,6 +62,13 @@ local function popup(name, title, key, command, size)
     prefix(key, name)
 end
 
+--[[
+ todo fix the starting cwd, right now it does not
+ start these processes in ~, but rather in mnt/
+ because of this some of commands that need the 
+ cwd are not working properly, like find and lazygit
+]]
+
 popup("find_file", "Find and edit file", "f",
     'f=$(find . -type f | fzf) && nvim "$f"', 0.8)
 popup("lazygit", "Lazygit", "g", "lazygit", 0.9)
