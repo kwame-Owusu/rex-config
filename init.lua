@@ -68,7 +68,6 @@ end
  because of this some of commands that need the 
  cwd are not working properly, like find and lazygit
 ]]
-
 popup("find_file", "Find and edit file", "f",
     'f=$(find . -type f | fzf) && nvim "$f"', 0.8)
 popup("lazygit", "Lazygit", "g", "lazygit", 0.9)
@@ -84,6 +83,15 @@ rex.action {
     end,
 }
 prefix("r", "reload_config")
+
+rex.action {
+    name = "clear_pane",
+    title = "Clear pane scrollback",
+    run = function(ctx)
+        rex.block.call(T, "clear", { block_id = ctx.block_id })
+    end,
+}
+prefix("k", "clear_pane" )
 
 -- TODO once the scripts are shared:
 --   prefix t        -> tmux-popup.sh
