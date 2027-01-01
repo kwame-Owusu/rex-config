@@ -47,14 +47,6 @@ rex.action {
 }
 M.reload_config = "reload_config"
 
-rex.action {
-    name = "clear_pane",
-    title = "Clear pane scrollback",
-    run = function(ctx)
-        rex.block.call(T, "clear", { block_id = ctx.block_id })
-    end,
-}
-M.clear_pane = "clear_pane"
 
 rex.action {
     name = "new_powershell_tab",
